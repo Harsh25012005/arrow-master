@@ -40,3 +40,11 @@
 -dontwarn com.google.android.play.core.splitcompat.**
 -dontwarn com.google.android.play.core.splitinstall.**
 -dontwarn com.google.android.play.core.tasks.**
+
+# WorkManager (pulled in by Google Mobile Ads / Firebase) creates its Room
+# database by reflection: keep the generated *_Impl classes, or release builds
+# crash at startup with "Failed to create an instance of WorkDatabase".
+-keep class androidx.work.** { *; }
+-keep class * extends androidx.room.RoomDatabase { <init>(); }
+-keep class androidx.room.** { *; }
+-dontwarn androidx.work.**
