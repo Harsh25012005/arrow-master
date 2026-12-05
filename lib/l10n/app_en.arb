@@ -1,0 +1,130 @@
+{
+  "@@locale": "en",
+  "appTitle": "Arrow Master",
+  "navWorlds": "WORLDS",
+  "navHome": "HOME",
+  "navShop": "SHOP",
+  "navProfile": "PROFILE",
+  "homePrize": "PRIZE",
+  "homeDaily": "DAILY",
+  "homeAchievements": "ACHIEVEMENTS",
+  "homeContinue": "CONTINUE",
+  "homeResume": "RESUME",
+  "homeDailyChallenge": "DAILY CHALLENGE",
+  "homeDailyPuzzle": "DAILY PUZZLE",
+  "homeLevelLabel": "LEVEL {level}",
+  "@homeLevelLabel": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "worldsTitle": "WORLDS",
+  "worldsSubtitle": "PICK A WORLD TO PLAY",
+  "dailyRewardsTitle": "DAILY REWARDS",
+  "dailyRewardsSubtitle": "CHECK IN & COLLECT",
+  "dailyRewardsClaim": "CLAIM",
+  "dailyRewardsClaimedToday": "CLAIMED TODAY",
+  "prizeMachineTitle": "PRIZE MACHINE",
+  "prizeMachineUnlock": "Collect {count} golden keys in levels to unlock!",
+  "@prizeMachineUnlock": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shopTitle": "SHOP",
+  "shopTabCoins": "COINS",
+  "shopTabGems": "GEMS",
+  "shopTabKeys": "KEYS",
+  "shopTabThemes": "THEMES",
+  "shopTabExtras": "EXTRAS",
+  "shopRestorePurchases": "RESTORE PURCHASES",
+  "shopRestoring": "RESTORING...",
+  "shopOwned": "OWNED",
+  "shopStarterBundle": "STARTER BUNDLE",
+  "shopRemoveAds": "REMOVE ADS",
+  "shopHintPack": "HINT PACK (+{count})",
+  "@shopHintPack": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shopFreeGift": "FREE GIFT (+{count})",
+  "@shopFreeGift": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "profileTitle": "PROFILE",
+  "settingsTitle": "SETTINGS",
+  "settingsMusic": "Music",
+  "settingsSoundEffects": "Sound effects",
+  "settingsVibration": "Vibration",
+  "settingsDifficulty": "Difficulty",
+  "settingsDifficultyEasy": "Easy",
+  "settingsDifficultyNormal": "Normal",
+  "settingsDifficultyHard": "Hard",
+  "settingsShowDotGrid": "Show dot grid",
+  "settingsShowHintHighlight": "Show hint highlight",
+  "settingsColorblindMode": "Colorblind-safe indicators",
+  "settingsReduceMotion": "Reduce motion",
+  "settingsResetZoom": "Reset zoom on new level",
+  "settingsReminders": "Reminders",
+  "settingsAnalyticsOptIn": "Share anonymous usage data",
+  "settingsResetProgress": "Reset progress",
+  "settingsAbout": "ABOUT",
+  "settingsRateApp": "Rate app",
+  "settingsPrivacyPolicy": "Privacy policy",
+  "settingsPrivacyOptions": "Privacy settings",
+  "settingsDone": "DONE",
+  "dialogOk": "OK",
+  "dialogOkay": "OKAY",
+  "dialogCancel": "Cancel",
+  "dialogClose": "Close",
+  "dialogTryAgain": "TRY AGAIN",
+  "dialogRetry": "RETRY",
+  "dialogReviveAd": "REVIVE",
+  "dialogReviveGems": "REVIVE ({cost})",
+  "@dialogReviveGems": {
+    "placeholders": {
+      "cost": {
+        "type": "int"
+      }
+    }
+  },
+  "dialogGetGems": "GET GEMS",
+  "dialogPaused": "PAUSED",
+  "dialogResume": "RESUME",
+  "dialogRestart": "RESTART",
+  "dialogLeaveGame": "LEAVE GAME?",
+  "dialogQuit": "LEAVE GAME",
+  "dialogKeepPlaying": "Keep playing",
+  "dialogLevelComplete": "LEVEL COMPLETE",
+  "dialogLevelFailed": "LEVEL FAILED",
+  "dialogLevelFailedBody": "You ran out of hearts! Watch an ad or spend gems for +1 heart.",
+  "dialogRewardClaimed": "REWARD CLAIMED",
+  "dialogPrizeClaimed": "PRIZE CLAIMED!",
+  "dialogBackToTray": "BACK TO TRAY",
+  "achievementsTitle": "ACHIEVEMENTS",
+  "adNotReadyToast": "Ad is loading, try again in a moment.",
+  "privacyPolicyTitle": "PRIVACY POLICY",
+  "privacyPolicyBody": "Arrow Master stores your progress, coins, gems, keys, and settings on your device.\n\nNo personal account, name, or email is collected. Optional ads (AdMob), Play Store purchases, and anonymous crash/usage metrics respect your privacy choices.\n\nPolicy URL: {url}",
+  "@privacyPolicyBody": {
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "notifDailyTitle": "Arrow Master",
+  "notifDailyBody": "Your Daily Reward chest is ready to claim!",
+  "notifGiftBody": "Your Free Shop Gift is ready to open!",
+  "notifStreakBody": "Keep your streak alive! Claim today's bonus coins."
+}
