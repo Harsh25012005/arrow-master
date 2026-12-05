@@ -1,7 +1,17 @@
+# Legacy (pre-Android 8) launcher icons, generated from the app icon master.
+#
+# The adaptive icon (Android 8+) uses separate layers framed to fit every
+# launcher shape — do not add adaptive_icon_* keys here or this tool
+# will overwrite it:
+#   android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml
+#   android/app/src/main/res/drawable/ic_launcher_background.xml (purple gradient)
+#   android/app/src/main/res/drawable-*/ic_launcher_foreground.png (escape tile)
+#   android/app/src/main/res/drawable-*/ic_launcher_monochrome.png (themed icons)
+#
+# Master icon (1024x1024): assets/branding/app_icon_1024.png
+# Play Store listing icon (512x512): assets/branding/play_store_icon_512.png
 flutter_launcher_icons:
   android: true
   ios: false
-  image_path: "assets/images/logo.png"
-  adaptive_icon_background: "#FFFFFF"
-  adaptive_icon_foreground: "assets/images/logo.png"
+  image_path: "assets/branding/app_icon_1024.png"
   min_sdk_android: 23
