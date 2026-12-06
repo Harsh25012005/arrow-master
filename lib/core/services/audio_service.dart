@@ -39,7 +39,9 @@ class AudioService with WidgetsBindingObserver {
   MusicTrack? _currentTrack;
   MusicTrack _lastMenuTrack = MusicTrack.menuTheme;
   bool _inGameplay = false;
-  bool _pausedByLifecycle = false;
+  // True whenever the app is not in the foreground. Music must never start or
+  // keep playing while this is set.
+  bool _inBackground = false;
 
   bool _musicEnabled = true;
   bool _sfxEnabled = true;
@@ -146,7 +148,7 @@ class AudioService with WidgetsBindingObserver {
   Future<void> playMusic(MusicTrack track) async {
     if (_disposed) return;
     _lastMenuTrack = track;
-    if (_inGameplay) return;
+    if (_inGameplay || _inBackground) return;
     if (_currentTrack == track && (_activeDeck?.playing ?? false)) {
       return;
     }
@@ -159,12 +161,14 @@ class AudioService with WidgetsBindingObserver {
     final outgoing = _activeDeck;
     _useDeckA = !_useDeckA;
     final incoming = await _ensureDeck(_useDeckA);
-    if (incoming == null || _inGameplay || _disposed) return;
+    if (incoming == null || _inGameplay || _disposed || _inBackground) return;
 
     try {
       await incoming.setAsset(assetPath);
       await incoming.setLoopMode(ja.LoopMode.one);
       await incoming.setVolume(0.0);
+      // The app may have been closed while the track was loading.
+      if (_inBackground || _inGameplay || _disposed) return;
       unawaited(incoming.play());
       _crossFade(outgoing: outgoing, incoming: incoming);
     } catch (_) {}
@@ -392,23 +396,42 @@ class AudioService with WidgetsBindingObserver {
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state == AppLifecycleState.paused ||
-        state == AppLifecycleState.inactive ||
-        state == AppLifecycleState.hidden ||
-        state == AppLifecycleState.detached) {
-      if (_activeDeck?.playing ?? false) {
-        _pausedByLifecycle = true;
+    if (state == AppLifecycleState.resumed) {
+      _inBackground = false;
+      if (_musicEnabled && !_inGameplay && !_disposed) {
+        // A pause may have interrupted a cross-fade: settle on one deck.
+        _fadeTimer?.cancel();
+        _fadeTimer = null;
+        final inactive = _useDeckA ? _deckB : _deckA;
         try {
-          _activeDeck?.pause();
+          inactive?.stop();
         } catch (_) {}
+        final active = _activeDeck;
+        if (active != null && _currentTrack != null) {
+          try {
+            active.setVolume(_effectiveMusicTarget);
+            active.play();
+          } catch (_) {}
+        } else {
+          unawaited(playMusic(_lastMenuTrack));
+        }
       }
-    } else if (state == AppLifecycleState.resumed) {
-      if (_pausedByLifecycle && _musicEnabled && !_inGameplay) {
-        _pausedByLifecycle = false;
-        try {
-          _activeDeck?.play();
-        } catch (_) {}
-      }
+      return;
+    }
+
+    // paused / inactive / hidden / detached: silence everything immediately.
+    _inBackground = true;
+    _fadeTimer?.cancel();
+    _fadeTimer = null;
+    for (final deck in [_deckA, _deckB]) {
+      if (deck == null) continue;
+      try {
+        if (state == AppLifecycleState.detached) {
+          deck.stop();
+        } else {
+          deck.pause();
+        }
+      } catch (_) {}
     }
   }
 
